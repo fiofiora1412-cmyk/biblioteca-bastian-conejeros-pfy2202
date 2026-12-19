@@ -585,6 +585,92 @@ La instrumentación E2E se activa exclusivamente para las pruebas y no forma par
 
 ## 16. Despliegue
 
+<!-- DEPLOYMENT-VERIFICATION:START -->
+
+### Publicacion y acceso publico
+
+| Recurso | Enlace |
+| --- | --- |
+| Repositorio GitHub | [Codigo fuente](https://github.com/fiofiora1412-cmyk/biblioteca-bastian-conejeros-pfy2202) |
+| Aplicacion en produccion | [Lecturas para Todos](https://fiofiora1412-cmyk.github.io/biblioteca-bastian-conejeros-pfy2202/) |
+| Automatizacion CI/CD | [GitHub Actions](https://github.com/fiofiora1412-cmyk/biblioteca-bastian-conejeros-pfy2202/actions) |
+
+### Despliegue automatizado
+
+El proyecto utiliza GitHub Actions y GitHub Pages para automatizar la
+validacion, compilacion y publicacion de la aplicacion.
+
+El workflow `.github/workflows/deploy.yml` ejecuta las siguientes etapas:
+
+1. Descarga del codigo fuente.
+2. Configuracion de Node.js 24.
+3. Instalacion reproducible mediante `npm ci`.
+4. Validacion ESLint sin advertencias.
+5. Ejecucion de pruebas Jest con cobertura.
+6. Compilacion de produccion mediante Vite.
+7. Verificacion de los artefactos generados.
+8. Publicacion del directorio `dist` en GitHub Pages.
+
+El workflow se activa mediante cambios publicados en la rama `main`
+y admite ejecucion manual.
+
+La primera ejecucion del despliegue finalizo satisfactoriamente
+con estado **Success**.
+
+### Validacion de servicios en produccion
+
+La aplicacion fue comprobada desde su dominio publico mediante
+las herramientas de desarrollo del navegador.
+
+| Servicio | Metodo | Estado observado |
+| --- | --- | --- |
+| Documento HTML | GET | HTTP 200 |
+| JavaScript y CSS | GET | HTTP 200 |
+| Catalogo bibliografico REST | GET | HTTP 200 |
+| Generos literarios REST | GET | HTTP 200 |
+| Detalle bibliografico REST | GET | HTTP 200 |
+| Usuarios y prestamos GraphQL | POST | HTTP 200 |
+| Intercepcion mediante MSW | Service Worker | Operativa |
+| Interfaz adaptable | 375 x 812 px | Verificada |
+
+Los servicios REST y GraphQL utilizan respuestas simuladas mediante
+Mock Service Worker. No requieren un servidor backend externo.
+
+### Resultados finales de calidad
+
+| Indicador | Resultado |
+| --- | --- |
+| Pruebas Jest | 320/320 |
+| Suites Jest | 23/23 |
+| Pruebas Cypress | 20/20 |
+| Suites Cypress | 6/6 |
+| Total de pruebas automatizadas | 340/340 |
+| Cobertura de sentencias Jest | 96,01 % |
+| Cobertura de sentencias Cypress | 91,33 % |
+| Controles de cobertura | 8/8 |
+| Validacion visual local | 12/12 |
+| ESLint | Sin errores ni advertencias |
+| Vulnerabilidades de produccion | 0 en la auditoria realizada |
+| Compilacion de produccion | Exitosa |
+| Despliegue GitHub Pages | Exitoso |
+
+Las pruebas Cypress fueron ejecutadas localmente. El workflow de
+despliegue ejecuta ESLint, Jest y la compilacion de produccion.
+
+### Observaciones tecnicas del despliegue
+
+- GitHub Actions registro advertencias de obsolescencia del entorno
+  Node.js 20 utilizado originalmente por algunas acciones oficiales.
+  La ejecucion finalizo satisfactoriamente bajo Node.js 24.
+- El navegador registro una solicitud adicional de `favicon.ico`
+  con respuesta HTTP 404. No se observo impacto sobre las
+  funcionalidades bibliotecarias ni las integraciones de servicios.
+- Se conserva la version funcional validada, evitando modificaciones
+  innecesarias antes de la entrega academica.
+
+<!-- DEPLOYMENT-VERIFICATION:END -->
+
+
 La aplicación está preparada para alojamiento estático mediante GitHub Pages.
 
 Se utiliza HashRouter para permitir la navegación entre rutas sin requerir reglas de redirección de un servidor backend.
