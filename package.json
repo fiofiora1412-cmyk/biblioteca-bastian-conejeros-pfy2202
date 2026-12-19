@@ -1,0 +1,70 @@
+{
+  "name": "biblioteca-bastian-conejeros-pfy2202",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "test": "cross-env NODE_OPTIONS=--experimental-vm-modules jest --runInBand",
+    "test:watch": "cross-env NODE_OPTIONS=--experimental-vm-modules jest --watch",
+    "test:coverage": "cross-env NODE_OPTIONS=--experimental-vm-modules jest --runInBand --coverage",
+    "dev:e2e": "cross-env CYPRESS_COVERAGE=true VITE_ENABLE_MOCKS=true VITE_E2E=true vite",
+    "cypress:open": "cypress open",
+    "cypress:run": "cypress run --browser electron",
+    "test:e2e": "start-server-and-test dev:e2e http://localhost:5173 cypress:run",
+    "test:e2e:open": "start-server-and-test dev:e2e http://localhost:5173 cypress:open",
+    "test:e2e:coverage": "nyc report",
+    "test:all": "npm run lint -- --max-warnings=0 && npm run test:coverage && npm run test:e2e && npm run test:e2e:coverage && npm run coverage:check && npm run build",
+    "coverage:check": "node scripts/check-coverage.mjs",
+    "test:e2e:check": "nyc check-coverage",
+    "cypress:run:chrome": "cypress run --browser chrome",
+    "test:e2e:chrome": "start-server-and-test dev:e2e http://localhost:5173 cypress:run:chrome"
+  },
+  "dependencies": {
+    "@reduxjs/toolkit": "^2.16.0",
+    "lucide-react": "^1.94.0",
+    "msw": "2.15.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-redux": "^9.3.1",
+    "react-router-dom": "^7.18.8"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.21",
+    "@babel/preset-env": "^7.29.20",
+    "@babel/preset-react": "^7.29.17",
+    "@cypress/code-coverage": "^4.1.3",
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "babel-jest": "^30.5.2",
+    "cross-env": "^10.1.0",
+    "cypress": "^16.6.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0",
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
+    "nyc": "^18.0.0",
+    "start-server-and-test": "^3.0.13",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.3",
+    "vite-plugin-istanbul": "^9.0.1"
+  },
+  "msw": {
+    "workerDirectory": [
+      "public"
+    ]
+  },
+  "description": "Sistema de consulta bibliotecaria Lecturas para Todos - Evaluacion Final Transversal PFY2202",
+  "author": "Bastian Conejeros"
+}

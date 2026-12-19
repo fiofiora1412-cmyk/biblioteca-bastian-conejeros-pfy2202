@@ -1,0 +1,31 @@
+{
+  "all": true,
+  "include": [
+    "src/**/*.js",
+    "src/**/*.jsx"
+  ],
+  "exclude": [
+    "src/tests/**",
+    "**/*.test.*",
+    "**/*.spec.*",
+    "src/mocks/data/libraryData.js"
+  ],
+  "extension": [
+    ".js",
+    ".jsx"
+  ],
+  "reporter": [
+    "text",
+    "text-summary",
+    "html",
+    "lcov",
+    "json-summary"
+  ],
+  "report-dir": "coverage-e2e",
+  "temp-dir": ".nyc_output",
+  "check-coverage": false,
+  "statements": 90,
+  "branches": 80,
+  "functions": 90,
+  "lines": 90
+}
