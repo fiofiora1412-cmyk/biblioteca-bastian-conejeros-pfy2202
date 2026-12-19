@@ -1,0 +1,72 @@
+name: Deploy Lecturas para Todos
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Validate and build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate source code
+        run: npm run lint -- --max-warnings=0
+
+      - name: Run unit tests with coverage
+        run: npm run test:coverage
+
+      - name: Build production application
+        run: npm run build
+        env:
+          VITE_ENABLE_MOCKS: 'true'
+
+      - name: Verify production artifacts
+        run: |
+          test -f dist/index.html
+          test -f dist/mockServiceWorker.js
+          test -d dist/assets
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy application
+        id: deployment
+        uses: actions/deploy-pages@v4
